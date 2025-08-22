@@ -17,10 +17,134 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+ 
+}
+ @keyframes glow {
+  /* 0% { text-shadow: 0 0 5px #00bfff, 0 0 10px #0066cc, 0 0 20px #00eaff; }
+  50% { text-shadow: 0 0 20px #00eaff, 0 0 30px #00bfff, 0 0 50px #0066cc; }
+  100% { text-shadow: 0 0 5px #00bfff, 0 0 10px #0066cc, 0 0 20px #00eaff; } */
+    from {
+    text-shadow: 0 0 5px #00eaff, 0 0 10px #00eaff, 0 0 20px #00eaff;
+  }
+  to {
+    text-shadow: 0 0 20px #00eaff, 0 0 30px #00eaff, 0 0 40px #00eaff;
+  }
+}
+@font-face {
+  font-family:"koodak";
+  src: url(../../public/fonts/BKoodakOutline.ttf);
+}
+@font-face {
+ font-family: 'Digi-Koodak';
+ src: url(../../public/fonts/DigiKoodakBold.woff2);
+    font-weight: bold;
+    font-style: normal;
 }
 
+
 body {
-  background: var(--background);
+  /* background: var(--background); */
+  /* min-height: 100vh;
+    background:linear-gradient(135deg, rgb(10, 25, 47), rgb(0, 102, 204), rgb(0, 191, 255)); */
+      margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(0, 191, 255, 0.15), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(0, 102, 204, 0.15), transparent 60%),
+              #0a0a0f; /* رنگ پایه تیره */
+  background-attachment: fixed;
+  /* font-family: 'Segoe UI', sans-serif;
+  color: #e0f7fa; */
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Digi-Koodak, Arial, Helvetica, sans-serif;
+}
+.body-background{
+    background:linear-gradient(135deg, rgb(10, 25, 47), rgb(0, 102, 204), rgb(0, 191, 255));
+}
+.cards{
+  /* background: rgba(255, 255, 255, 0.15);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border: 1px solid rgba(255, 255, 255, 0.3);
+border-radius: 20px;
+box-shadow: 0 8px 32px rgba(0, 191, 255, 0.25);
+color: rgb(230, 240, 255); */
+
+ background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+  padding: 20px;
+  transition: all 0.3s ease-in-out;
+}
+.cards:hover{
+   box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), 0 0 50px rgba(0, 102, 204, 0.5);
+  transform: translateY(-5px);
+}
+.btn{
+/* background: linear-gradient(135deg, rgb(0, 123, 255), rgb(30, 144, 255));
+color: white;
+border: none;
+border-radius: 12px;
+padding: 10px 20px;
+box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+transition: all 0.3s ease; */
+
+  background: rgba(0, 191, 255, 0.15);
+  border: 1px solid rgba(0, 191, 255, 0.5);
+  color: #00eaff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+.btn:hover{
+  /* background: linear-gradient(135deg, rgb(0, 191, 255), rgb(0, 123, 255));
+  box-shadow: 0 6px 16px rgba(0, 191, 255, 0.4); */
+    background: rgba(0, 191, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.6), 0 0 40px rgba(0, 102, 204, 0.6);
+}
+
+
+/* .title-color{
+   color: rgb(0, 191, 255);   آبی آسمانی
+font-weight: 700; 
+} */
+.title-color {
+  color : #e0f7fa;
+  font-size: 2rem;
+  font-weight: bold;
+  /* animation: glow 2s infinite alternate; */
+}
+
+
+.input-glass {
+  background: rgba(0, 191, 255, 0.1); /* شفاف و آبی ملایم */
+  border: 1px solid rgba(0, 191, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e0f7fa; /* رنگ متن روشن */
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease-in-out;
+  width: 100%; /* اگر بخوای کامل پر کنه */
+  box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+}
+
+.input-glass::placeholder {
+  color: rgba(224, 247, 250, 0.6);
+  font-style: italic;
+}
+
+.input-glass:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.6), 0 0 40px rgba(0, 102, 204, 0.3);
+  background: rgba(0, 191, 255, 0.15);
 }
