@@ -12,6 +12,7 @@ import {
   WiThunderstorm,
 } from "react-icons/wi";
 import WeatherLoader from "./WeatherLoader";
+import Clock from "./Clock";
 
 export interface Root {
   coord: Coord;
@@ -69,18 +70,29 @@ export interface Sys {
   sunset: number;
 }
 
-
 const iconMap: Record<string, JSX.Element> = {
-  Clear: <WiDaySunny className="text-yellow-400 text-6xl drop-shadow-[0_0_10px_#facc15] " />,
-  Clouds: <WiCloud className="text-gray-300 text-6xl drop-shadow-[0_0_6px_rgba(209,213,219,0.7)] " />,
-  Rain: <WiRain className="text-blue-500 text-6xl drop-shadow-[0_0_6px_rgba(59,130,246,0.7)]" />,
-  Snow: <WiSnow className="text-blue-200 text-6xl drop-shadow-[0_0_6px_rgba(191,219,254,0.7)]" />,
-  Thunderstorm: <WiThunderstorm className="text-purple-600 text-6xl drop-shadow-[0_0_6px_rgba(147,51,234,0.7)]" />,
-  Mist: <WiFog className="text-gray-400 text-6xl drop-shadow-[0_0_6px_rgba(156,163,175,0.7)]" />,
-  Fog: <WiFog className="text-gray-400 text-6xl drop-shadow-[0_0_6px_rgba(156,163,175,0.7)]" />,
-    }
-
-
+  Clear: (
+    <WiDaySunny className="text-yellow-400 text-6xl drop-shadow-[0_0_10px_#facc15] " />
+  ),
+  Clouds: (
+    <WiCloud className="text-gray-300 text-6xl drop-shadow-[0_0_6px_rgba(209,213,219,0.7)] " />
+  ),
+  Rain: (
+    <WiRain className="text-blue-500 text-6xl drop-shadow-[0_0_6px_rgba(59,130,246,0.7)]" />
+  ),
+  Snow: (
+    <WiSnow className="text-blue-200 text-6xl drop-shadow-[0_0_6px_rgba(191,219,254,0.7)]" />
+  ),
+  Thunderstorm: (
+    <WiThunderstorm className="text-purple-600 text-6xl drop-shadow-[0_0_6px_rgba(147,51,234,0.7)]" />
+  ),
+  Mist: (
+    <WiFog className="text-gray-400 text-6xl drop-shadow-[0_0_6px_rgba(156,163,175,0.7)]" />
+  ),
+  Fog: (
+    <WiFog className="text-gray-400 text-6xl drop-shadow-[0_0_6px_rgba(156,163,175,0.7)]" />
+  ),
+};
 
 // export default function WeatherData({ city }: { city: string }) {
 //   const [dataWeather, setDataWeather] = useState({} as Root);
@@ -118,13 +130,6 @@ const iconMap: Record<string, JSX.Element> = {
 //   );
 // }
 
-
-
-
-
-
-
-
 export default function WeatherData({ city }: { city: string }) {
   const [dataWeather, setDataWeather] = useState<Root | null>(null);
   const [loading, setLoading] = useState(false);
@@ -151,26 +156,56 @@ export default function WeatherData({ city }: { city: string }) {
   }, [city]);
 
   if (loading) {
-    return <div className="w-2/4 mx-auto mt-8 cards  flex justify-center items-center">{<WeatherLoader/>}</div>;
+    return (
+      <div className="w-2/4 mx-auto mt-8 cards  flex justify-center items-center">
+        {<WeatherLoader />}
+      </div>
+    );
   }
 
   if (!dataWeather) {
-    return <div className="w-2/4 mx-auto mt-8  p-6 text-white cards flex justify-center items-center">داده‌ای یافت نشد.</div>;
+    return (
+      <div className="w-2/4 mx-auto mt-8  p-6 text-white cards flex justify-center items-center">
+        داده‌ای یافت نشد.
+      </div>
+    );
   }
 
-  const { name, weather, main } = dataWeather;
+  const { name, weather, main, coord } = dataWeather;
 
   return (
-    <div className="w-2/4 mx-auto mt-8  p-6 cards">
-      <h2 className="text-2xl font-bold mb-4 text-center title-color">{name}</h2>
-      <div className="flex flex-col items-center gap-2">
-        <div>{iconMap[weather?.[0].main] || <WiDaySunny className="text-6xl" />}</div>
-        <p className="text-xl text-white ">
-          <span >{Math.round(main.temp)} °C</span>
-           <span className="mr-4">( کمترین {Math.round(main.temp_min)} °C</span> /
-            <span className="mr-4">بیشترین {Math.round(main.temp_max)} °C )</span>
-        </p>
-        <p className="mt-2 text-white">{weather?.[0].description}</p>
+    <div className="w-2/4 mx-auto mt-8 md:grid md:grid-cols-4 md:gap-4">
+      <Clock {...coord} />
+      <div className=" mt-4 p-6 cards md:col-span-3 md:mt-0">
+        <ul className=" text-white h-full w-full flex flex-col justify-between items-center md:flex md:flex-row md:justify-between md:items-center">
+          <li className="flex-1 py-2 border-b border-b-white/50 w-full text-center md:h-full  md:border-l md:border-l-white/50 md:flex md:justify-center md:items-center md:px-2 md:border-b-0">
+            <h2 className="text-2xl title-color md:text-xl ">{name}</h2>
+          </li>
+
+          <li className="flex-1 py-2  border-b border-b-white/50 w-full md:h-full  md:border-l md:border-l-white/50 flex  justify-center  items-center md:px-2 md:border-b-0">
+            {iconMap[weather?.[0].main] || <WiDaySunny className="text-6xl" />}
+          </li>
+          <li className="flex-1 py-2  border-b border-b-white/50 w-full md:h-full  md:border-l md:border-l-white/50 flex flex-col justify-around items-center md:px-2 md:border-b-0">
+            <h3 className="  text-xl mb-2">دما</h3>
+
+            <p className="">{Math.round(main.temp)} °C </p>
+            
+          </li>
+          <li className="flex-1 py-2 border-b border-b-white/50 w-full md:h-full  md:border-l md:border-l-white/50 flex flex-col justify-around items-center md:px-2 md:border-b-0">
+            <h3 className="text-xl  text-center mb-2">بیشترین دما</h3>
+            <p>{Math.round(main.temp_max)} °C</p>
+          </li>
+          <li className="flex-1 py-2 border-b border-b-white/50 w-full md:h-full  md:border-l md:border-l-white/50 flex flex-col justify-around items-center md:px-2 md:border-b-0">
+            <h3 className="text-xl text-center mb-2">کمترین دما</h3>
+            <p>{Math.round(main.temp_min)} °C </p>
+          </li>
+          <li className="flex-1 py-2 md:h-full flex flex-col justify-around items-center md:px-2 md:border-b-0">
+            <h3 className="text-xl  mb-2">وضعیت</h3>
+            <p className=" text-center text-white">
+              {weather?.[0].description}
+            </p>
+          </li>
+        </ul>
       </div>
     </div>
   );

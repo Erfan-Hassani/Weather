@@ -20,9 +20,7 @@
  
 }
  @keyframes glow {
-  /* 0% { text-shadow: 0 0 5px #00bfff, 0 0 10px #0066cc, 0 0 20px #00eaff; }
-  50% { text-shadow: 0 0 20px #00eaff, 0 0 30px #00bfff, 0 0 50px #0066cc; }
-  100% { text-shadow: 0 0 5px #00bfff, 0 0 10px #0066cc, 0 0 20px #00eaff; } */
+
     from {
     text-shadow: 0 0 5px #00eaff, 0 0 10px #00eaff, 0 0 20px #00eaff;
   }
@@ -51,7 +49,7 @@ body {
   min-height: 100vh;
   background: radial-gradient(circle at top left, rgba(0, 191, 255, 0.15), transparent 60%),
               radial-gradient(circle at bottom right, rgba(0, 102, 204, 0.15), transparent 60%),
-              #0a0a0f; /* رنگ پایه تیره */
+              #0a0a0f; 
   background-attachment: fixed;
   /* font-family: 'Segoe UI', sans-serif;
   color: #e0f7fa; */
@@ -112,7 +110,7 @@ transition: all 0.3s ease; */
 
 
 /* .title-color{
-   color: rgb(0, 191, 255);   آبی آسمانی
+   color: rgb(0, 191, 255);  
 font-weight: 700; 
 } */
 .title-color {
@@ -147,4 +145,25 @@ font-weight: 700;
   border-color: #00eaff;
   box-shadow: 0 0 20px rgba(0, 191, 255, 0.6), 0 0 40px rgba(0, 102, 204, 0.3);
   background: rgba(0, 191, 255, 0.15);
+}
+
+.row-line{
+  width:70% ;
+  margin: 10px auto;
+  border:1px solid rgba(0, 191, 255,0.5);
+   box-shadow: 
+    0 0 10px rgba(0, 191, 255, 1),
+    0 0 20px rgba(0, 191, 255, 0.8),
+    0 0 30px rgba(0, 191, 255, 0.6);
+}
+
+.col-line{
+  height:70% ;
+  width: 1px;
+  margin: auto 10px;
+  border:1px solid rgba(0, 191, 255,0.5);
+   box-shadow: 
+    0 0 10px rgba(0, 191, 255, 1),
+    0 0 20px rgba(0, 191, 255, 0.8),
+    0 0 30px rgba(0, 191, 255, 0.6);
 }
