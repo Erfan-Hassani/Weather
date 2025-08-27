@@ -51,16 +51,16 @@ export default function SearchBox() {
 
   return (
     <>
-      <div className="w-2/4 grid grid-cols-4 mt-28 gap-4  mx-auto">
+      <div className="    mt-10 mx-auto w-2/4 md:grid md:grid-cols-4 md:gap-4">
         <input
-          className="input-glass col-span-3"
+          className="  input-glass md:col-span-3"
           type="text"
           placeholder="نام شهر ..."
           value={city}
           onChange={(e) => setCity(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <button className="col-span-1 btn" onClick={handleSearch}>
+        <button className=" w-full mt-4 block btn md:mt-0 md:inline md:col-span-1 " onClick={handleSearch}>
           جست و جو
         </button>
       </div>
